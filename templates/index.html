@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    {% extends "base.html" %}
+
+    {% block content %}
+      {% from "macros.html" import widget_card %}
+
+  
+    <div class = "intro-container">
+      <div class = "intro-text">
+        <p class ="intro-heding">FLUTTER / DART</p>
+        <h2>Custom Flutter widgets you can copy and use</h2>
+        <p>Pick a widget, see how it looks, copy the Dart code and past it into your app</p>
+        <div>
+          <button class="intro-btn1" type="button" data-scroll-to="features">Browse widgets</button>
+          <button class = "intro-btn2">How to use</button>
+        </div>
+      </div>
+
+                  <div class="code-window">
+              <div class="code-header">
+                <span></span><span></span><span></span>
+                <p>my_button.dart</p>
+              </div>
+            <pre><code><span class="kw">class</span> <span class="cls">MyButton</span> <span class="kw">extends</span> <span class="cls">StatelessWidget</span> {
+              <span class="kw">const</span> <span class="cls">MyButton</span>({<span class="kw">super</span>.key});
+
+              @override
+              <span class="cls">Widget</span> build(<span class="cls">BuildContext</span> context) {
+                <span class="kw">return</span> <span class="cls">ElevatedButton</span>(
+                  onPressed: () {},
+                  child: <span class="kw">const</span> <span class="cls">Text</span>(<span class="str">'Click me'</span>),
+                );
+              }
+            }</code></pre>
+            </div>
+    </div>
+
+    <h3 class = "festured-widget" id="features">Featured widget</h3>
+
+    <div class="wgrid">
+    {% for w in widgets %}
+      {{ widget_card(w) }}
+    {% endfor %}
+    </div>
+
+    {% endblock %}
+    
+</body>
+</html>

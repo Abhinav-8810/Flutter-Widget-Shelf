@@ -1,0 +1,27 @@
+{% macro widget_card(w) %}
+<article class="wcard" data-card>
+  <div class="wcard-head">
+    <div>
+      <h3>{{ w.name }}</h3>
+      <p>{{ w.description }}</p>
+    </div>
+    <span class="wtag">{{ w.category }}</span>
+  </div>
+
+  <div class="wcard-stage" data-panel="preview">
+    <img src="{{ url_for('static', filename='assets/' + w.preview) }}" alt="{{ w.name }} preview">
+  </div>
+
+  <div class="wcard-code" data-panel="code" hidden>
+    <pre><code>{{ w.code }}</code></pre>
+  </div>
+
+  <div class="wcard-foot">
+    <div class="wseg">
+      <button type="button" data-view="preview" aria-pressed="true">Preview</button>
+      <button type="button" data-view="code" aria-pressed="false">Code</button>
+    </div>
+    <button type="button" class="wcopy">Copy code</button>
+  </div>
+</article>
+{% endmacro %}
