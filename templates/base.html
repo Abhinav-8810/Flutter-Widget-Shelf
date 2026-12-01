@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>{% block title %}{{ page_title|default(site_name ~ " | Flutter & Dart UI Widgets") }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ page_description|default(site_description) }}{% endblock %}">
+    <meta name="robots" content="{{ robots_directive|default('index, follow, max-image-preview:large') }}">
+    {% block canonical %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% endblock %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site_name }}">
+    <meta property="og:title" content="{{ self.title()|striptags|trim }}">
+    <meta property="og:description" content="{{ self.description()|striptags|trim }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ self.title()|striptags|trim }}">
+    <meta name="twitter:description" content="{{ self.description()|striptags|trim }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; }
+        body { min-width: 320px; font-family: Arial, sans-serif; }
+        .header-tag { background: #fff; position: relative; z-index: 2; }
+        .page-layout { display: flex; min-height: 0; }
+        .sidenav { flex: 0 0 190px; width: 190px; }
+        .main { flex: 1 1 auto; min-width: 0; }
+        @media (max-width: 760px) {
+            .page-layout { flex-direction: column; }
+            .sidenav { flex: 0 0 auto; width: 100%; }
+        }
+    </style>
+    <link rel="preload" href="{{ url_for('static', filename='css/styles.css') }}" as="style"
+          onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    </noscript>
+    <script type="application/ld+json">{{ global_schema|tojson }}</script>
+    {% if page_schema %}
+    <script type="application/ld+json">{{ page_schema|tojson }}</script>
+    {% endif %}
+</head>
+<body>
+    <header class="header-tag">
+        <div class="header">
+            <div class="hedding-button-upper-part">
+                <a class="hedding-and-icon" href="{{ url_for('home') }}" aria-label="{{ site_name }} home">
+                    <span class="icon-back-home" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-6v-6h-5v6h-6a.5.5 0 0 1-.5-.5z"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">{{ site_name }}</span>
+                </a>
+                <nav class="nav-btn-div" aria-label="Primary navigation">
+                    <a class="nav-btn" href="{{ url_for('home') }}">Home</a>
+                    <a class="nav-btn" href="{{ url_for('home') }}#how-to-use">How to use</a>
+                </nav>
+            </div>
+            <div class="search-box">
+                <form action="{{ url_for('home') }}" method="get" role="search">
+                    <label class="visually-hidden" for="site-search">Search widgets</label>
+                    <input class="search-bar" id="site-search" type="search" name="q"
+                           placeholder="Search widgets..." value="{{ query|default('') }}">
+                    <button class="search-btn" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-layout">
+        <nav class="sidenav" aria-label="Widget categories">
+            <a href="{{ url_for('home') }}">All widgets</a>
+            <p class="sidenav-label">Categories</p>
+            {% for category_name in categories %}
+            <a href="{{ url_for('category', name=category_name) }}">{{ category_name }}</a>
+            {% endfor %}
+        </nav>
+
+        <main class="main" id="main-content">
+            {% block content %}{% endblock %}
+            <footer class="site-footer">
+                <p>Reusable Flutter and Dart UI examples with source code.</p>
+                <nav aria-label="Site information">
+                    <a href="{{ url_for('sitemap_xml') }}">Sitemap</a>
+                    <a href="{{ url_for('robots_txt') }}">Robots</a>
+                    <a href="{{ url_for('llms_txt') }}">LLM guide</a>
+                </nav>
+            </footer>
+        </main>
+    </div>
+
+    <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

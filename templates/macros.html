@@ -1,0 +1,33 @@
+{% macro widget_card(widget) %}
+<article class="wcard" data-card>
+    <header class="wcard-head">
+        <div>
+            <h3>{{ widget.name }}</h3>
+            <p>{{ widget.description }}</p>
+        </div>
+        <span class="wtag">{{ widget.category }}</span>
+    </header>
+
+    <section class="wcard-stage" data-panel="preview" aria-label="{{ widget.name }} preview">
+        <img
+            src="{{ url_for('static', filename='assets/' + widget.preview) }}"
+            alt="Preview of the {{ widget.name }} Flutter widget"
+            width="{{ widget.preview_width }}"
+            height="{{ widget.preview_height }}"
+            loading="lazy"
+            decoding="async">
+    </section>
+
+    <section class="wcard-code" data-panel="code" aria-label="{{ widget.name }} Dart source" hidden>
+        <pre><code>{{ widget.code }}</code></pre>
+    </section>
+
+    <footer class="wcard-foot">
+        <div class="wseg" role="group" aria-label="{{ widget.name }} display options">
+            <button type="button" data-view="preview" aria-pressed="true">Preview</button>
+            <button type="button" data-view="code" aria-pressed="false">Code</button>
+        </div>
+        <button type="button" class="wcopy">Copy code</button>
+    </footer>
+</article>
+{% endmacro %}

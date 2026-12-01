@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import widget_card %}
+
+{% block content %}
+<section class="category-intro" aria-labelledby="page-title">
+    <h1 id="page-title">{{ name }} Flutter Widgets</h1>
+    <h2>{{ category_question }}</h2>
+    <p>{{ category_answer }}</p>
+</section>
+
+<h2 class="visually-hidden" id="category-widgets-heading">{{ name }} widget examples</h2>
+<section class="wgrid" aria-labelledby="category-widgets-heading">
+    {% for widget in widgets %}
+        {{ widget_card(widget) }}
+    {% endfor %}
+</section>
+{% endblock %}

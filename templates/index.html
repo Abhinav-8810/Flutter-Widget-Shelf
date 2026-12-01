@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "macros.html" import widget_card %}
+
+{% block content %}
+<section class="intro-container" aria-labelledby="page-title">
+    <div class="intro-text">
+        <p class="intro-heding">FLUTTER / DART</p>
+        <h1 id="page-title">Reusable Flutter &amp; Dart UI Widgets</h1>
+        <p>Browse practical Flutter components, preview each design, and copy the Dart source to adapt for your app.</p>
+        <div>
+            <a class="intro-btn1" href="#features">Browse widgets</a>
+            <a class="intro-btn2" href="#how-to-use">How to use</a>
+        </div>
+    </div>
+    <div class="code-window" aria-label="Example Flutter widget source code">
+        <div class="code-header">
+            <span></span><span></span><span></span>
+            <p>my_button.dart</p>
+        </div>
+        <pre><code>class MyButton extends StatelessWidget {
+  const MyButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () {},
+      child: const Text('Click me'),
+    );
+  }
+}</code></pre>
+    </div>
+</section>
+
+<section class="answer-content" aria-label="About the widget catalog">
+    <h2>{{ home_question }}</h2>
+    <p>{{ home_answer }}</p>
+    <h2 id="how-to-use">{{ how_to_question }}</h2>
+    <p>{{ how_to_answer }}</p>
+</section>
+
+{% if query %}
+<p class="search-status" role="status">
+    {{ widgets|length }} result{% if widgets|length != 1 %}s{% endif %} for &quot;{{ query }}&quot;.
+</p>
+{% endif %}
+
+<section id="features" aria-labelledby="featured-heading">
+    <h2 class="festured-widget" id="featured-heading">
+        {% if query %}Search results{% else %}Featured widgets{% endif %}
+    </h2>
+    {% if widgets %}
+    <div class="wgrid">
+        {% for widget in widgets %}
+            {{ widget_card(widget) }}
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No widgets match that search. Try a widget name or category.</p>
+    {% endif %}
+</section>
+{% endblock %}
